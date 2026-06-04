@@ -1,0 +1,27 @@
+name: CI
+
+on:
+  push:
+    branches: [stg, main]
+  workflow_dispatch:
+    inputs:
+      environment:
+        description: "environment"
+        required: true
+        type: choice
+        options:
+          - staging
+          - production
+
+jobs:
+  ci:
+    uses: nadametwaly/reusable-backend-ci/.github/workflows/backend-ci.yml@main
+    permissions:
+      contents: read
+      packages: write
+    with:
+      dotnet_version: '10.0'
+      project_path: Identity.API/Identity.API.csproj
+      test_path: Identity.API.Tests/Identity.API.Tests.csproj
+      unit_test: true
+      image_name: identity-api
